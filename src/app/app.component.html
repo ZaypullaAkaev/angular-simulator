@@ -1,1 +1,52 @@
-<h1 style="display: flex; justify-content: center; font-family: sans-serif;">NGX SIMULATOR</h1>
+<div class="hero-wrapper">
+  <header class="header">
+    <div class="container header-container">
+      <div class="logo">
+        <img src="/images/logo-icon.svg" alt="mountains" />
+        <span>{{ companyName }}</span>
+      </div>
+
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="#" class="nav-link">Главная</a></li>
+          <li><a href="#" class="nav-link">Про гида</a></li>
+          <li><a href="#" class="nav-link">Программа тура</a></li>
+          <li><a href="#" class="nav-link">Стоимость</a></li>
+          <li><a href="#" class="nav-link">Блог</a></li>
+          <li><a href="#" class="nav-link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <a href="#" class="header-btn">Консультация</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">Насладись прогулкой в горах с командой единомышленников</h1>
+
+      <form class="search-form">
+        <div class="form-group">
+          <select id="location" class="form-select">
+            <option value="">Локация для тура</option>
+          </select>
+          <label for="location" class="form-label">выберите из списка</label>
+        </div>
+
+        <div class="form-group">
+          <input type="date" id="date" class="form-input" required />
+          <label for="date" class="form-label">укажите дату</label>
+        </div>
+
+        <div class="form-group">
+          <select id="parts" class="form-select">
+            <option value="">Участники</option>
+          </select>
+          <label for="parts" class="form-label">выберите из списка</label>
+        </div>
+
+        <button type="submit" class="search-btn">Найти программу</button>
+      </form>
+    </div>
+  </section>
+</div>
