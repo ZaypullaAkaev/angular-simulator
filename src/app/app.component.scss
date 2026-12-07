@@ -11,20 +11,25 @@
   background-color: #18121e80;
   box-shadow: 0px 2px 4px 0px #00000040;
   padding: 30px 0;
-}
 
-.header-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 600;
+  &-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+  }
 }
 
 .logo {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-self: start;
   gap: 10px;
+
+  &-title {
+    letter-spacing: 0.7em;
+  }
 }
 
 .nav-list {
@@ -46,16 +51,81 @@
   padding: 12px 24px;
 }
 
-.hero {
-  padding-top: 431px;
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-self: end;
+  gap: 12px;
 }
 
-.hero-title {
-  max-width: 1080px;
+.header-widget {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  width: 360px;
+}
+
+.widget-date {
+  font-size: 14px;
   font-weight: 400;
-  line-height: 150%;
-  font-size: 50px;
-  text-transform: uppercase;
+  color: #fdfdfd;
+}
+
+.widget-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.counter-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 4px;
+  background-color: #fdfdfd;
+  color: #1a3e3e;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.counter-value {
+  min-width: 20px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.widget-toggle-btn {
+  min-width: 157px;
+  padding: 12px 24px;
+  border: 1px solid #fdfdfd;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #fdfdfd;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero {
+  padding-top: 431px;
+  padding-bottom: 40px;
+
+  &-title {
+    max-width: 1080px;
+    font-weight: 400;
+    line-height: 150%;
+    font-size: 50px;
+    text-transform: uppercase;
+  }
 }
 
 .search-form {
@@ -86,6 +156,7 @@
   padding: 0 16px;
   font-size: 16px;
   font-weight: 700;
+  cursor: pointer;
 }
 
 .form-select {
@@ -95,19 +166,239 @@
   background-position: right 16px center;
 }
 
+.form-select option {
+  background-color: #1a3e3e;
+  color: #fdfdfd;
+}
+
 .form-label {
   font-size: 14px;
   font-weight: 400;
   padding-left: 8px;
 }
 
-.search-btn {
+.btn {
   background: #1a3e3e;
   color: #fdfdfd;
-  font-weight: 700;
   font-size: 16px;
   border: none;
   border-radius: 4px;
+  cursor: pointer;
+}
+.search-btn {
+  font-weight: 700;
   width: 213px;
   height: 52px;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.about {
+  margin: 100px 0;
+
+  &-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &-mountains {
+    position: relative;
+    width: 480px;
+    height: 526px;
+  }
+
+  &-play-icon {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+
+  &-img-back,
+  &-img-front {
+    border-radius: 24px;
+  }
+
+  &-play-btn {
+    background-image: url('/images/play-icon.svg');
+    background-color: #fdfdfd99;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+  }
+
+  &-hike {
+    max-width: 580px;
+  }
+
+  &-description {
+    color: #18121e;
+    font-weight: 400;
+    line-height: 150%;
+    font-size: 18px;
+    margin: 40px 0;
+  }
+}
+
+.subtitle {
+  color: #f2be22;
+  font-weight: 400;
+  line-height: 20px;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.title {
+  color: #18121e;
+  font-weight: 800;
+  line-height: 120%;
+  font-size: 32px;
+}
+
+.tour-program-btn {
+  font-weight: 600;
+  width: 200px;
+  height: 52px;
+}
+
+.services {
+  background-color: #f3f5f4;
+  padding: 80px 0 100px 0;
+
+  &-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &-list {
+    max-width: 580px;
+  }
+
+  &-description {
+    color: #18121e;
+    font-weight: 400;
+    line-height: 150%;
+    font-size: 18px;
+    margin: 40px 0;
+  }
+
+  &-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 12px 4px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #1a3e3e;
+      border-color: #f2be22;
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 10px 20px rgba(26, 62, 62, 0.15);
+
+      .services-item-title,
+      .services-item-desc {
+        color: #fdfdfd;
+      }
+    }
+  }
+
+  &-item-title {
+    color: #18121e;
+    font-weight: 700;
+    line-height: 20px;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  &-item-desc {
+    color: #000000;
+    font-weight: 400;
+    line-height: 20px;
+    font-size: 14px;
+  }
+
+  &-images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+.cost-programs-btn {
+  font-weight: 600;
+  width: 236px;
+  height: 52px;
+}
+
+// 7 пункт
+.live-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 15px;
+}
+
+.live-input {
+  width: 270px;
+  height: 52px;
+  border: 1px solid #e1e3e4;
+  border-radius: 8px;
+  color: #fdfdfd;
+  background-color: transparent;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  background-image: url('/images/live-input-icon.svg');
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+  cursor: text;
+
+  &::placeholder {
+    color: #fdfdfd;
+  }
+}
+
+.live-output {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fdfdfd;
+}
+
+// 8 пункт
+.loader-overlay {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  img {
+    width: 70px;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
