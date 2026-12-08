@@ -169,5 +169,39 @@
         </div>
       </div>
     </section>
+
+    <section class="tours">
+      <div class="container tours-container">
+        <p class="subtitle tours-subtitle">по версии отдыхающих</p>
+        <h2 class="title tours-title">Популярные направления</h2>
+        <div class="tours-list">
+          @for (tour of tours; track tour.id) {
+            <div class="tours-card">
+              <img [src]="tour.image" [alt]="tour.title" class="tours-image" />
+              <div class="tours-rating">
+                <img
+                  src="/images/tours/tours-star-icon.svg"
+                  alt="yellow star"
+                  class="tours-star-icon"
+                />
+                <span class="tours-number">{{ tour.rating }}</span>
+              </div>
+              <div class="tours-info">
+                <div>
+                  <h3 class="tours-info-title">{{ tour.title }}</h3>
+                  <p class="tours-desc">{{ tour.description }}</p>
+                </div>
+                <div class="tours-price">
+                  <span>{{ tour.price }} $</span>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+        <button type="button" class="btn tours-btn">Рейтинг направлений</button>
+      </div>
+    </section>
+
+    <section class="blog"></section>
   </main>
 }
