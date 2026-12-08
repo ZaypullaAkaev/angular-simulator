@@ -27,8 +27,6 @@
               <span class="widget-date">{{ currentDate() }}</span>
             } @else {
               <div class="widget-counter">
-                <button type="button" class="counter-btn" (click)="increment()">+</button>
-                <span class="counter-value">{{ clickCount }}</span>
                 <button
                   type="button"
                   class="counter-btn"
@@ -37,6 +35,8 @@
                 >
                   -
                 </button>
+                <span class="counter-value">{{ clickCount }}</span>
+                <button type="button" class="counter-btn" (click)="increment()">+</button>
               </div>
             }
 
@@ -60,23 +60,44 @@
               name="location"
             >
               <option value="">Локация для тура</option>
-              <option value="gunib">Гуниб</option>
-              <option value="sulak">Сулакский каньон</option>
-              <option value="buynaksk">Буйнакский перевал</option>
+              @for (location of locations; track location.value) {
+                <option [value]="location.value">{{ location.label }}</option>
+              }
             </select>
             <label for="location" class="form-label">выберите из списка</label>
           </div>
+
           <div class="form-group">
-            <input
-              [(ngModel)]="selectedDate"
-              type="date"
-              name="date"
-              id="date"
-              class="form-input"
-              required
-            />
-            <label for="date" class="form-label">укажите дату</label>
+            <mat-form-field appearance="outline" class="date-range-field">
+              <mat-date-range-input
+                [rangePicker]="picker"
+                [min]="minDate"
+                [separator]="selectedStartDate ? ' – ' : ''"
+              >
+                <input
+                  matStartDate
+                  [(ngModel)]="selectedStartDate"
+                  name="startDate"
+                  placeholder="Дата похода"
+                  readonly
+                />
+                <input matEndDate [(ngModel)]="selectedEndDate" name="endDate" readonly />
+              </mat-date-range-input>
+
+              <mat-datepicker-toggle matIconSuffix [for]="picker">
+                <img
+                  matDatepickerToggleIcon
+                  src="/images/calendar-icon.svg"
+                  alt="calendar"
+                  class="custom-calendar-icon"
+                />
+              </mat-datepicker-toggle>
+
+              <mat-date-range-picker #picker></mat-date-range-picker>
+            </mat-form-field>
+            <label class="form-label">укажите дату</label>
           </div>
+
           <div class="form-group">
             <select
               [(ngModel)]="selectedParticipants"
@@ -85,20 +106,24 @@
               name="participants"
             >
               <option value="">Участники</option>
-              <option value="5">5</option>
-              <option value="8">8</option>
-              <option value="12">12</option>
+              @for (participant of participants; track participant.value) {
+                <option [value]="participant.value">{{ participant.label }}</option>
+              }
             </select>
             <label for="parts" class="form-label">выберите из списка</label>
           </div>
+
           <button
             type="submit"
             class="btn search-btn"
-            [disabled]="!selectedLocation || !selectedDate || !selectedParticipants"
+            [disabled]="
+              !selectedLocation || !selectedStartDate || !selectedEndDate || !selectedParticipants
+            "
           >
             Найти программу
           </button>
         </form>
+
         <div class="live-wrapper">
           <input type="text" [(ngModel)]="liveText" class="live-input" placeholder="живой инпут" />
           <span class="live-output">{{ liveText }}</span>

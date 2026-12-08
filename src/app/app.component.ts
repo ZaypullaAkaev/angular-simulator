@@ -2,38 +2,30 @@ import './training';
 import { Component, signal } from '@angular/core';
 import { Color } from '../enums/Color';
 import './collection';
-import { IService } from '../interfaces/IService';
 import { FormsModule } from '@angular/forms';
+import { IService } from '../interfaces/IService';
+import { ILocation } from '../interfaces/ILocation';
+import { IParticipant } from '../interfaces/IParticipant';
+import { SERVICES } from './constants/services.const';
+import { LOCATIONS } from './constants/locations.const';
+import { PARTICIPANTS } from './constants/participants.const';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { provideNativeDateAdapter } from '@angular/material/core';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
+  imports: [FormsModule, MatFormFieldModule, MatDatepickerModule],
+  providers: [provideNativeDateAdapter()],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
   readonly companyName: string = 'РУМТИБЕТ';
 
-  readonly services: IService[] = [
-    {
-      icon: '/images/group-icon.svg',
-      title: 'Опытный гид',
-      description:
-        'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
-    },
-    {
-      icon: '/images/safety-icon.svg',
-      title: 'Безопасный поход',
-      description:
-        'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
-    },
-    {
-      icon: '/images/price-icon.svg',
-      title: 'Лояльные цены',
-      description:
-        'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
-    },
-  ];
+  readonly services: IService[] = SERVICES;
+  readonly locations: ILocation[] = LOCATIONS;
+  readonly participants: IParticipant[] = PARTICIPANTS;
 
   selectedLocation: string = '';
   selectedDate: string = '';
@@ -42,6 +34,10 @@ export class AppComponent {
   readonly currentDate = signal<string>(new Date().toLocaleString());
   clickCount: number = 0;
   isDateMode: boolean = true;
+
+  selectedStartDate: Date | null = null;
+  selectedEndDate: Date | null = null;
+  readonly minDate: Date = new Date();
 
   liveText: string = '';
 

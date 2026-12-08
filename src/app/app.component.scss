@@ -167,14 +167,63 @@
 }
 
 .form-select option {
-  background-color: #1a3e3e;
-  color: #fdfdfd;
+  background-color: #f3f5f4;
+  color: #18121e;
 }
 
 .form-label {
   font-size: 14px;
   font-weight: 400;
   padding-left: 8px;
+}
+
+.date-range-field {
+  width: 270px;
+
+  ::ng-deep {
+    .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+
+    .mat-mdc-text-field-wrapper {
+      height: 52px;
+      padding: 0 12px 0 16px;
+      background-color: transparent;
+    }
+
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: #e1e3e4 !important;
+    }
+
+    .mdc-notched-outline__leading {
+      border-radius: 8px 0 0 8px !important;
+    }
+
+    .mdc-notched-outline__trailing {
+      border-radius: 0 8px 8px 0 !important;
+    }
+
+    .mat-date-range-input-inner,
+    .mat-date-range-input-separator {
+      color: #fdfdfd !important;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .mat-date-range-input-inner::placeholder {
+      color: #fdfdfd !important;
+      opacity: 1;
+    }
+  }
+}
+
+.custom-calendar-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
 .btn {
@@ -298,23 +347,15 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    margin-bottom: 16px;
     padding: 12px 4px;
+    margin-bottom: 16px;
     border: 1px solid transparent;
     border-radius: 8px;
-    transition: all 0.3s ease;
     cursor: pointer;
+    transition: border-color 0.3s ease;
 
     &:hover {
-      background-color: #1a3e3e;
-      border-color: #f2be22;
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 10px 20px rgba(26, 62, 62, 0.15);
-
-      .services-item-title,
-      .services-item-desc {
-        color: #fdfdfd;
-      }
+      border-color: rgba(24, 18, 30, 0.25);
     }
   }
 
