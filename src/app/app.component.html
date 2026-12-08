@@ -1,52 +1,173 @@
-<div class="hero-wrapper">
-  <header class="header">
-    <div class="container header-container">
-      <div class="logo">
-        <img src="/images/logo-icon.svg" alt="mountains" />
-        <span>{{ companyName }}</span>
+@if (isLoading) {
+  <div class="loader-overlay">
+    <img src="/images/loading-icon.svg" alt="loading..." />
+  </div>
+} @else {
+  <div class="hero-wrapper">
+    <header class="header">
+      <div class="container header-container">
+        <div class="logo">
+          <img src="/images/logo-icon.svg" alt="mountains" />
+          <span class="logo-title">{{ companyName }}</span>
+        </div>
+        <nav class="nav">
+          <ul class="nav-list">
+            <li><a href="#" class="nav-link">Главная</a></li>
+            <li><a href="#" class="nav-link">Про гида</a></li>
+            <li><a href="#" class="nav-link">Программа тура</a></li>
+            <li><a href="#" class="nav-link">Стоимость</a></li>
+            <li><a href="#" class="nav-link">Блог</a></li>
+            <li><a href="#" class="nav-link">Контакты</a></li>
+          </ul>
+        </nav>
+        <div class="header-right">
+          <a href="#" class="header-btn">Консультация</a>
+          <div class="header-widget">
+            @if (isDateMode) {
+              <span class="widget-date">{{ currentDate() }}</span>
+            } @else {
+              <div class="widget-counter">
+                <button type="button" class="counter-btn" (click)="increment()">+</button>
+                <span class="counter-value">{{ clickCount }}</span>
+                <button
+                  type="button"
+                  class="counter-btn"
+                  (click)="decrement()"
+                  [disabled]="clickCount === 0"
+                >
+                  -
+                </button>
+              </div>
+            }
+
+            <button type="button" class="widget-toggle-btn" (click)="toggleTimer()">
+              {{ isDateMode ? 'Показать кликер' : 'Показать дату' }}
+            </button>
+          </div>
+        </div>
       </div>
+    </header>
 
-      <nav class="nav">
-        <ul class="nav-list">
-          <li><a href="#" class="nav-link">Главная</a></li>
-          <li><a href="#" class="nav-link">Про гида</a></li>
-          <li><a href="#" class="nav-link">Программа тура</a></li>
-          <li><a href="#" class="nav-link">Стоимость</a></li>
-          <li><a href="#" class="nav-link">Блог</a></li>
-          <li><a href="#" class="nav-link">Контакты</a></li>
-        </ul>
-      </nav>
-
-      <a href="#" class="header-btn">Консультация</a>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="container">
-      <h1 class="hero-title">Насладись прогулкой в горах с командой единомышленников</h1>
-
-      <form class="search-form">
-        <div class="form-group">
-          <select id="location" class="form-select">
-            <option value="">Локация для тура</option>
-          </select>
-          <label for="location" class="form-label">выберите из списка</label>
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title">Насладись прогулкой в горах с командой единомышленников</h1>
+        <form class="search-form">
+          <div class="form-group">
+            <select
+              [(ngModel)]="selectedLocation"
+              id="location"
+              class="form-select"
+              name="location"
+            >
+              <option value="">Локация для тура</option>
+              <option value="gunib">Гуниб</option>
+              <option value="sulak">Сулакский каньон</option>
+              <option value="buynaksk">Буйнакский перевал</option>
+            </select>
+            <label for="location" class="form-label">выберите из списка</label>
+          </div>
+          <div class="form-group">
+            <input
+              [(ngModel)]="selectedDate"
+              type="date"
+              name="date"
+              id="date"
+              class="form-input"
+              required
+            />
+            <label for="date" class="form-label">укажите дату</label>
+          </div>
+          <div class="form-group">
+            <select
+              [(ngModel)]="selectedParticipants"
+              id="parts"
+              class="form-select"
+              name="participants"
+            >
+              <option value="">Участники</option>
+              <option value="5">5</option>
+              <option value="8">8</option>
+              <option value="12">12</option>
+            </select>
+            <label for="parts" class="form-label">выберите из списка</label>
+          </div>
+          <button
+            type="submit"
+            class="btn search-btn"
+            [disabled]="!selectedLocation || !selectedDate || !selectedParticipants"
+          >
+            Найти программу
+          </button>
+        </form>
+        <div class="live-wrapper">
+          <input type="text" [(ngModel)]="liveText" class="live-input" placeholder="живой инпут" />
+          <span class="live-output">{{ liveText }}</span>
         </div>
+      </div>
+    </section>
+  </div>
 
-        <div class="form-group">
-          <input type="date" id="date" class="form-input" required />
-          <label for="date" class="form-label">укажите дату</label>
+  <main>
+    <section class="about">
+      <div class="container about-container">
+        <div class="about-mountains">
+          <img src="/images/cloud-mts-image.jpg" alt="cloud mountains" class="about-img-back" />
+          <div class="about-play-icon">
+            <img
+              src="/images/house-mts-image.jpg"
+              alt="a beautiful landscape with a small house"
+              class="about-img-front"
+            />
+            <button type="button" class="about-play-btn"></button>
+          </div>
         </div>
-
-        <div class="form-group">
-          <select id="parts" class="form-select">
-            <option value="">Участники</option>
-          </select>
-          <label for="parts" class="form-label">выберите из списка</label>
+        <div class="about-hike">
+          <p class="subtitle">о нашем походе</p>
+          <h2 class="title">Исследуйте все горные массивы мира вместе с нами</h2>
+          <p class="about-description">
+            Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+            тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
+            Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его
+            поисками в классической латинской литературе.
+          </p>
+          <button type="button" class="btn tour-program-btn">Программа тура</button>
         </div>
+      </div>
+    </section>
 
-        <button type="submit" class="search-btn">Найти программу</button>
-      </form>
-    </div>
-  </section>
-</div>
+    <section class="services">
+      <div class="container services-container">
+        <div class="services-list">
+          <p class="subtitle">наше предложение</p>
+          <h2 class="title">Лучшие программы для тебя</h2>
+          <p class="services-description">
+            Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+            тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+          </p>
+          @for (service of services; track service.title) {
+            <div class="services-item">
+              <img [src]="service.icon" [alt]="service.title" class="service-icon" />
+              <div class="services-info">
+                <h3 class="services-item-title">{{ service.title }}</h3>
+                <p class="services-item-desc">{{ service.description }}</p>
+              </div>
+            </div>
+          }
+          <button type="button" class="btn cost-programs-btn">Стоимость программ</button>
+        </div>
+        <div class="services-images">
+          <img
+            src="/images/selfie-mts-image.png"
+            alt="a selfie with coffee and a view of the mountain"
+          />
+          <img src="/images/man-mts-image.png" alt="selfie with a view of the mountain" />
+          <img
+            src="/images/snowmobile-mts-image.png"
+            alt="a selfie on a snowmobile with a view of snow-capped mountains"
+          />
+          <img src="/images/green-mts-image.png" alt="green mountains and a hellish sea" />
+        </div>
+      </div>
+    </section>
+  </main>
+}
