@@ -1,62 +1,47 @@
 import './training';
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { Color } from '../enums/Color';
 import './collection';
 import { FormsModule } from '@angular/forms';
 import { ITour } from '../interfaces/ITour';
+import { IBlog } from '../interfaces/IBlog';
 import { IService } from '../interfaces/IService';
 import { ILocation } from '../interfaces/ILocation';
 import { IParticipant } from '../interfaces/IParticipant';
 import { SERVICES } from './constants/services.const';
 import { LOCATIONS } from './constants/locations.const';
 import { PARTICIPANTS } from './constants/participants.const';
+import { TOURS } from './constants/tours.const';
+import { BLOGS } from './constants/blogs.const';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { provideNativeDateAdapter } from '@angular/material/core';
+import { LocalStorageService } from './services/local-storage.service';
+import { NgTemplateOutlet } from '@angular/common';
+import { MessageService } from './services/message.service';
+import { MessageType } from '../enums/message-type';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, MatFormFieldModule, MatDatepickerModule],
+  imports: [FormsModule, MatFormFieldModule, MatDatepickerModule, NgTemplateOutlet],
   providers: [provideNativeDateAdapter()],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
+  private readonly localStorageService = inject(LocalStorageService);
+  readonly messageService = inject(MessageService);
+  readonly MessageType = MessageType;
+
   readonly companyName: string = 'РУМТИБЕТ';
 
   readonly services: IService[] = SERVICES;
   readonly locations: ILocation[] = LOCATIONS;
   readonly participants: IParticipant[] = PARTICIPANTS;
-
-  readonly tours: ITour[] = [
-    {
-      id: 1,
-      image: '/images/tours/tours-lake-image.png',
-      title: 'Озеро возле гор',
-      description: 'романтическое приключение',
-      rating: 4.9,
-      price: 480,
-    },
-    {
-      id: 2,
-      image: '/images/tours/tours-night-image.png',
-      title: 'Ночь в горах',
-      description: 'в компании друзей',
-      rating: 4.5,
-      price: 500 ,
-    },
-    {
-      id: 3,
-      image: '/images/tours/tours-rock-image.png',
-      title: 'Растяжка в горах',
-      description: 'для тех, кто забоится о себе',
-      rating: 5.0,
-      price: 230,
-    },
-  ];
+  readonly tours: ITour[] = TOURS;
+  readonly blogs: IBlog[] = BLOGS;
 
   selectedLocation: string = '';
-  selectedDate: string = '';
   selectedParticipants: string = '';
 
   readonly currentDate = signal<string>(new Date().toLocaleString());
@@ -69,7 +54,7 @@ export class AppComponent {
 
   liveText: string = '';
 
-  isLoading: boolean = true;
+  isLoading: boolean = false;
 
   private timeoutId: ReturnType<typeof setTimeout> | null = null;
   private intervalId: ReturnType<typeof setInterval> | null = null;
@@ -102,13 +87,13 @@ export class AppComponent {
 
   private lastVisitDate(): void {
     const lastTimeVisit: string = new Date().toLocaleString();
-    localStorage.setItem('lastTimeVisit', lastTimeVisit);
+    this.localStorageService.setItem('lastTimeVisit', lastTimeVisit);
   }
 
   private numberVisits(): void {
-    const savedCount: string | null = localStorage.getItem('visitCount');
-    const currentCount: number = Number(savedCount) + 1;
-    localStorage.setItem('visitCount', String(currentCount));
+    const savedCount: number | null = this.localStorageService.getItem<number>('visitCount');
+    const currentCount: number = (savedCount ?? 0) + 1;
+    this.localStorageService.setItem<number>('visitCount', currentCount);
     console.log('visitCount', currentCount);
   }
 

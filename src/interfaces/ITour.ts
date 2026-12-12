@@ -3,6 +3,6 @@ export interface ITour {
   image: string;
   title: string;
   description: string;
-  rating: number;
+  rating: string;
   price: number;
 }

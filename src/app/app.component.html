@@ -21,7 +21,13 @@
           </ul>
         </nav>
         <div class="header-right">
-          <a href="#" class="header-btn">Консультация</a>
+          <button
+            type="button"
+            class="header-btn"
+            (click)="messageService.addMessage('Заявка принята, брат!', MessageType.Success)"
+          >
+            Консультация
+          </button>
           <div class="header-widget">
             @if (isDateMode) {
               <span class="widget-date">{{ currentDate() }}</span>
@@ -114,11 +120,12 @@
           </div>
 
           <button
-            type="submit"
+            type="button"
             class="btn search-btn"
             [disabled]="
               !selectedLocation || !selectedStartDate || !selectedEndDate || !selectedParticipants
             "
+            (click)="messageService.addMessage('Ищем лучшие туры...', MessageType.Info)"
           >
             Найти программу
           </button>
@@ -155,7 +162,13 @@
             Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его
             поисками в классической латинской литературе.
           </p>
-          <button type="button" class="btn tour-program-btn">Программа тура</button>
+          <button
+            type="button"
+            class="btn tour-program-btn"
+            (click)="messageService.addMessage('Тормози, маршрут уточняется!', MessageType.Warn)"
+          >
+            Программа тура
+          </button>
         </div>
       </div>
     </section>
@@ -178,7 +191,13 @@
               </div>
             </div>
           }
-          <button type="button" class="btn cost-programs-btn">Стоимость программ</button>
+          <button
+            type="button"
+            class="btn cost-programs-btn"
+            (click)="messageService.addMessage('Прайс ушел в горы!', MessageType.Error)"
+          >
+            Стоимость программ
+          </button>
         </div>
         <div class="services-images">
           <img
@@ -223,10 +242,64 @@
             </div>
           }
         </div>
-        <button type="button" class="btn tours-btn">Рейтинг направлений</button>
+        <button
+          type="button"
+          class="btn tours-btn"
+          (click)="messageService.addMessage('Кавказские горы - топ!', MessageType.Success)"
+        >
+          Рейтинг направлений
+        </button>
       </div>
     </section>
 
-    <section class="blog"></section>
+    <section class="blog">
+      <div class="container blog-container">
+        <p class="subtitle">делимся впечатлениями</p>
+        <h2 class="title">Блог о путешествиях</h2>
+        <div class="blog-list">
+          @for (blog of blogs; track blog.id) {
+            <div class="blog-item">
+              <img [src]="blog.image" [alt]="blog.alt" class="blog-item-image" />
+              <div class="blog-item-card">
+                <div>
+                  <h3 class="blog-item-title">{{ blog.title }}</h3>
+                  <p class="blog-item-desc">{{ blog.description }}</p>
+                </div>
+                <div class="blog-item-info">
+                  <span class="blog-item-date">{{ blog.date }}</span>
+                  <a class="blog-item-read">читать статью</a>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+        <button
+          type="button"
+          class="btn blog-btn"
+          (click)="messageService.addMessage('Истории за хинкалом...', MessageType.Info)"
+        >
+          Другие материалы
+        </button>
+      </div>
+    </section>
   </main>
 }
+
+<ng-template #messageTpl let-message>
+  <div class="message-card">
+    <img src="/images/message-icon.svg" alt="status" class="message-icon" />
+    <div class="message-body">
+      <h4 class="message-title">{{ message.type }}</h4>
+      <p class="message-text">{{ message.text }}</p>
+    </div>
+    <button type="button" class="message-close" (click)="messageService.closeMessage(message.id)">
+      <img src="/images/close-icon.svg" alt="close" />
+    </button>
+  </div>
+</ng-template>
+
+<div class="message-container">
+  @for (msg of messageService.messages(); track msg.id) {
+    <ng-container *ngTemplateOutlet="messageTpl; context: { $implicit: msg }"></ng-container>
+  }
+</div>
