@@ -20,4 +20,28 @@ export class MessageService {
   closeMessage(id: number): void {
     this.messageStatus.update((msg) => msg.filter((item) => item.id !== id));
   }
+
+  consult(): void {
+    this.addMessage('Заявка принята, брат!', MessageType.Success);
+  }
+
+  search(): void {
+    this.addMessage('Ищем лучшие туры...', MessageType.Info);
+  }
+
+  program(): void {
+    this.addMessage('Тормози, маршрут уточняется!', MessageType.Warn);
+  }
+
+  costProgram(): void {
+    this.addMessage('Прайс ушел в горы!', MessageType.Error);
+  }
+
+  rating(): void {
+    this.addMessage('Кавказские горы - топ!', MessageType.Success);
+  }
+
+  blog(): void {
+    this.addMessage('Истории за хинкалом...', MessageType.Info);
+  }
 }

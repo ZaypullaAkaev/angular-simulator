@@ -30,8 +30,8 @@ import { MessageType } from '../enums/message-type';
 })
 export class AppComponent {
   private readonly localStorageService = inject(LocalStorageService);
-  readonly messageService = inject(MessageService);
-  readonly MessageType = MessageType;
+  private readonly messageService = inject(MessageService);
+  readonly messages = this.messageService.messages;
 
   readonly companyName: string = 'РУМТИБЕТ';
 
@@ -107,5 +107,33 @@ export class AppComponent {
     this.timeoutId = setTimeout(() => {
       this.isLoading = false;
     }, 2000);
+  }
+
+  onCloseMessage(id: number): void {
+    this.messageService.closeMessage(id);
+  }
+
+  onConsultClick(): void {
+    this.messageService.consult();
+  }
+
+  onSearchClick(): void {
+    this.messageService.search();
+  }
+
+  onProgramClick(): void {
+    this.messageService.program();
+  }
+
+  onCostProgramClick(): void {
+    this.messageService.costProgram();
+  }
+
+  onRatingClick(): void {
+    this.messageService.rating();
+  }
+
+  onBlogClick(): void {
+    this.messageService.blog();
   }
 }

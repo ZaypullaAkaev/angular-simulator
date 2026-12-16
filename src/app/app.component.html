@@ -21,13 +21,7 @@
           </ul>
         </nav>
         <div class="header-right">
-          <button
-            type="button"
-            class="header-btn"
-            (click)="messageService.addMessage('Заявка принята, брат!', MessageType.Success)"
-          >
-            Консультация
-          </button>
+          <button type="button" class="header-btn" (click)="onConsultClick()">Консультация</button>
           <div class="header-widget">
             @if (isDateMode) {
               <span class="widget-date">{{ currentDate() }}</span>
@@ -125,7 +119,7 @@
             [disabled]="
               !selectedLocation || !selectedStartDate || !selectedEndDate || !selectedParticipants
             "
-            (click)="messageService.addMessage('Ищем лучшие туры...', MessageType.Info)"
+            (click)="onSearchClick()"
           >
             Найти программу
           </button>
@@ -162,11 +156,7 @@
             Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его
             поисками в классической латинской литературе.
           </p>
-          <button
-            type="button"
-            class="btn tour-program-btn"
-            (click)="messageService.addMessage('Тормози, маршрут уточняется!', MessageType.Warn)"
-          >
+          <button type="button" class="btn tour-program-btn" (click)="onProgramClick()">
             Программа тура
           </button>
         </div>
@@ -191,11 +181,7 @@
               </div>
             </div>
           }
-          <button
-            type="button"
-            class="btn cost-programs-btn"
-            (click)="messageService.addMessage('Прайс ушел в горы!', MessageType.Error)"
-          >
+          <button type="button" class="btn cost-programs-btn" (click)="onCostProgramClick()">
             Стоимость программ
           </button>
         </div>
@@ -242,11 +228,7 @@
             </div>
           }
         </div>
-        <button
-          type="button"
-          class="btn tours-btn"
-          (click)="messageService.addMessage('Кавказские горы - топ!', MessageType.Success)"
-        >
+        <button type="button" class="btn tours-btn" (click)="onRatingClick()">
           Рейтинг направлений
         </button>
       </div>
@@ -273,13 +255,7 @@
             </div>
           }
         </div>
-        <button
-          type="button"
-          class="btn blog-btn"
-          (click)="messageService.addMessage('Истории за хинкалом...', MessageType.Info)"
-        >
-          Другие материалы
-        </button>
+        <button type="button" class="btn blog-btn" (click)="onBlogClick()">Другие материалы</button>
       </div>
     </section>
   </main>
@@ -292,14 +268,14 @@
       <h4 class="message-title">{{ message.type }}</h4>
       <p class="message-text">{{ message.text }}</p>
     </div>
-    <button type="button" class="message-close" (click)="messageService.closeMessage(message.id)">
+    <button type="button" class="message-close" (click)="onCloseMessage(message.id)">
       <img src="/images/close-icon.svg" alt="close" />
     </button>
   </div>
 </ng-template>
 
 <div class="message-container">
-  @for (msg of messageService.messages(); track msg.id) {
+  @for (msg of messages(); track msg.id) {
     <ng-container *ngTemplateOutlet="messageTpl; context: { $implicit: msg }"></ng-container>
   }
 </div>
