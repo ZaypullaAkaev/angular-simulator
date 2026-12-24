@@ -1,0 +1,18 @@
+<ng-template #messageTpl let-message>
+  <div class="message-card">
+    <img src="/images/message-icon.svg" alt="status" class="message-icon" />
+    <div class="message-body">
+      <h4 class="message-title">{{ message.type }}</h4>
+      <p class="message-text">{{ message.text }}</p>
+    </div>
+    <button type="button" class="message-close" (click)="onCloseMessage(message.id)">
+      <img src="/images/close-icon.svg" alt="close" />
+    </button>
+  </div>
+</ng-template>
+
+<div class="message-container">
+  @for (msg of messages(); track msg.id) {
+    <ng-container *ngTemplateOutlet="messageTpl; context: { $implicit: msg }"></ng-container>
+  }
+</div>

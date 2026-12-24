@@ -1,0 +1,220 @@
+<section class="hero">
+  <div class="container">
+    <h1 class="hero-title">Насладись прогулкой в горах с командой единомышленников</h1>
+    <form class="search-form">
+      <div class="form-group">
+        <select [(ngModel)]="selectedLocation" id="location" class="form-select" name="location">
+          <option value="">Локация для тура</option>
+          @for (location of locations; track location.value) {
+            <option [value]="location.value">{{ location.label }}</option>
+          }
+        </select>
+        <label for="location" class="form-label">выберите из списка</label>
+      </div>
+
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="date-range-field">
+          <mat-date-range-input
+            [rangePicker]="picker"
+            [min]="minDate"
+            [separator]="selectedStartDate ? ' – ' : ''"
+          >
+            <input
+              matStartDate
+              [(ngModel)]="selectedStartDate"
+              name="startDate"
+              placeholder="Дата похода"
+              readonly
+            />
+            <input matEndDate [(ngModel)]="selectedEndDate" name="endDate" readonly />
+          </mat-date-range-input>
+
+          <mat-datepicker-toggle matIconSuffix [for]="picker">
+            <img
+              matDatepickerToggleIcon
+              src="/images/calendar-icon.svg"
+              alt="calendar"
+              class="custom-calendar-icon"
+            />
+          </mat-datepicker-toggle>
+
+          <mat-date-range-picker #picker></mat-date-range-picker>
+        </mat-form-field>
+        <label class="form-label">укажите дату</label>
+      </div>
+
+      <div class="form-group">
+        <select
+          [(ngModel)]="selectedParticipants"
+          id="parts"
+          class="form-select"
+          name="participants"
+        >
+          <option value="">Участники</option>
+          @for (participant of participants; track participant.value) {
+            <option [value]="participant.value">{{ participant.label }}</option>
+          }
+        </select>
+        <label for="parts" class="form-label">выберите из списка</label>
+      </div>
+
+      <button
+        type="button"
+        class="btn search-btn"
+        [disabled]="
+          !selectedLocation || !selectedStartDate || !selectedEndDate || !selectedParticipants
+        "
+        (click)="onSearchClick()"
+      >
+        Найти программу
+      </button>
+    </form>
+
+    <div class="live-wrapper">
+      <input type="text" [(ngModel)]="liveText" class="live-input" placeholder="живой инпут" />
+      <span class="live-output">{{ liveText }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="container about-container">
+    <div class="about-mountains">
+      <img src="/images/cloud-mts-image.jpg" alt="cloud mountains" class="about-img-back" />
+      <div class="about-play-icon">
+        <img
+          src="/images/house-mts-image.jpg"
+          alt="a beautiful landscape with a small house"
+          class="about-img-front"
+        />
+        <button type="button" class="about-play-btn"></button>
+      </div>
+    </div>
+    <div class="about-hike">
+      <p class="subtitle">о нашем походе</p>
+      <h2 class="title">Исследуйте все горные массивы мира вместе с нами</h2>
+      <p class="about-description">
+        Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+        тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
+        Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его
+        поисками в классической латинской литературе.
+      </p>
+      <button type="button" class="btn tour-program-btn" (click)="onProgramClick()">
+        Программа тура
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="container services-container">
+    <div class="services-list">
+      <p class="subtitle">наше предложение</p>
+      <h2 class="title">Лучшие программы для тебя</h2>
+      <p class="services-description">
+        Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+        тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+      </p>
+      @for (service of services; track service.title) {
+        <div class="services-item">
+          <img [src]="service.icon" [alt]="service.title" class="service-icon" />
+          <div class="services-info">
+            <h3 class="services-item-title">{{ service.title }}</h3>
+            <p class="services-item-desc">{{ service.description }}</p>
+          </div>
+        </div>
+      }
+      <button type="button" class="btn cost-programs-btn" (click)="onCostProgramClick()">
+        Стоимость программ
+      </button>
+    </div>
+    <div class="services-images">
+      <img
+        src="/images/selfie-mts-image.png"
+        alt="a selfie with coffee and a view of the mountain"
+      />
+      <img src="/images/man-mts-image.png" alt="selfie with a view of the mountain" />
+      <img
+        src="/images/snowmobile-mts-image.png"
+        alt="a selfie on a snowmobile with a view of snow-capped mountains"
+      />
+      <img src="/images/green-mts-image.png" alt="green mountains and a hellish sea" />
+    </div>
+  </div>
+</section>
+
+<section class="tours">
+  <div class="container tours-container">
+    <p class="subtitle tours-subtitle">по версии отдыхающих</p>
+    <h2 class="title tours-title">Популярные направления</h2>
+    <div class="tours-list">
+      @for (tour of tours; track tour.id) {
+        <div class="tours-card">
+          <img [src]="tour.image" [alt]="tour.title" class="tours-image" />
+          <div class="tours-rating">
+            <img
+              src="/images/tours/tours-star-icon.svg"
+              alt="yellow star"
+              class="tours-star-icon"
+            />
+            <span class="tours-number">{{ tour.rating }}</span>
+          </div>
+          <div class="tours-info">
+            <div>
+              <h3 class="tours-info-title">{{ tour.title }}</h3>
+              <p class="tours-desc">{{ tour.description }}</p>
+            </div>
+            <div class="tours-price">
+              <span>{{ tour.price }} $</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+    <button type="button" class="btn tours-btn" (click)="onRatingClick()">
+      Рейтинг направлений
+    </button>
+  </div>
+</section>
+
+<section class="blog">
+  <div class="container blog-container">
+    <p class="subtitle">делимся впечатлениями</p>
+    <h2 class="title">Блог о путешествиях</h2>
+    <div class="blog-list">
+      @for (blog of blogs; track blog.id) {
+        <div class="blog-item">
+          <img [src]="blog.image" [alt]="blog.alt" class="blog-item-image" />
+          <div class="blog-item-card">
+            <div>
+              <h3 class="blog-item-title">{{ blog.title }}</h3>
+              <p class="blog-item-desc">{{ blog.description }}</p>
+            </div>
+            <div class="blog-item-info">
+              <span class="blog-item-date">{{ blog.date }}</span>
+              <a class="blog-item-read">читать статью</a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+    <button type="button" class="btn blog-btn" (click)="onBlogClick()">Другие материалы</button>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="container gallery-container">
+    <p class="subtitle">фото-отчет</p>
+    <h2 class="title">Делимся впечатлениями</h2>
+    <div class="gallery-list">
+      @for (photo of photos; track photo.id) {
+        <div class="gallery-item" [class.gallery-item--wide]="photo.isWide">
+          <img [src]="photo.src" [alt]="photo.alt" />
+        </div>
+      }
+    </div>
+    <button type="button" class="btn gallery-btn" (click)="onPinterestClick()">
+      Наш pinterest
+    </button>
+  </div>
+</section>
