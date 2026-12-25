@@ -11,37 +11,29 @@ export class MessageService {
 
   readonly messages = this.messageStatus.asReadonly();
 
-  addMessage(text: string, type: MessageType): void {
-    const id: number = this.nextId++;
-    this.messageStatus.update((msg) => [{ id, text, type }, ...msg]);
-    setTimeout(() => this.closeMessage(id), 5000);
-  }
-
   closeMessage(id: number): void {
     this.messageStatus.update((msg) => msg.filter((item) => item.id !== id));
   }
 
-  consult(): void {
-    this.addMessage('Заявка принята, брат!', MessageType.Success);
+  showSuccess(text: string): void {
+    this.addMessage(text, MessageType.Success);
   }
 
-  search(): void {
-    this.addMessage('Ищем лучшие туры...', MessageType.Info);
+  showInfo(text: string): void {
+    this.addMessage(text, MessageType.Info);
   }
 
-  program(): void {
-    this.addMessage('Тормози, маршрут уточняется!', MessageType.Warn);
+  showWarn(text: string): void {
+    this.addMessage(text, MessageType.Warn);
   }
 
-  costProgram(): void {
-    this.addMessage('Прайс ушел в горы!', MessageType.Error);
+  showError(text: string): void {
+    this.addMessage(text, MessageType.Error);
   }
 
-  rating(): void {
-    this.addMessage('Кавказские горы - топ!', MessageType.Success);
-  }
-
-  blog(): void {
-    this.addMessage('Истории за хинкалом...', MessageType.Info);
+  private addMessage(text: string, type: MessageType): void {
+    const id: number = this.nextId++;
+    this.messageStatus.update((msg) => [{ id, text, type }, ...msg]);
+    setTimeout(() => this.closeMessage(id), 5000);
   }
 }

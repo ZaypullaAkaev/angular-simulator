@@ -50,3 +50,27 @@ body {
   max-width: 1180px;
   margin: 0 auto;
 }
+
+.btn {
+  background: #1a3e3e;
+  color: #fdfdfd;
+  font-size: 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.subtitle {
+  color: #f2be22;
+  font-weight: 400;
+  line-height: 20px;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.title {
+  color: #18121e;
+  font-weight: 800;
+  line-height: 120%;
+  font-size: 32px;
+}
